@@ -15,8 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the demos/ fo
 from offline import get_client, reply, text  # noqa: E402
 
 MODEL = os.environ.get("DEMO_MODEL", "claude-opus-5-5")
-TICKET = ("Hi team, since Tuesday's update our nightly export to the finance sheet fails with 'timeout after 30s'. "
-          "Finance needs the file by 8am for payroll. We tried twice. Please help asap.")
+TICKET = ("Our team cannot log in to the HR portal since this morning. Payroll closes at 5pm today.")
 SCHEMA = {
     "type": "object",
     "properties": {

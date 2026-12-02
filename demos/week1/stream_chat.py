@@ -20,7 +20,7 @@ import anthropic  # noqa: E402
 from offline import get_client, reply, text  # noqa: E402
 
 MODEL = os.environ.get("DEMO_MODEL", "claude-opus-5-5")
-SYSTEM = "You are a concise assistant for an AI engineering bootcamp. Answer in at most five sentences."
+SYSTEM = "You are a friendly tutor for a first-year IT student. Explain with one simple real-life example, in at most three sentences."
 SUMMARY_SCHEMA = {
     "type": "object",
     "properties": {

@@ -22,8 +22,20 @@ def handle(assistant: Assistant, line: str, out=print) -> bool:
     - anything else `assistant.ask(line)` (the reply is streamed by the assistant, so do not print it again)
     Catch AssistantError, print `[error: <message>]` with `out`, and return True: the app must not crash.
     """
-    # TODO: implement the commands above
-    raise NotImplementedError("handle")
+    try:
+        if line == "":
+            return True                                     # empty line: nothing to do
+        if line == "/quit":
+            return False                                    # stop the loop
+        if line == "/summary":
+            out(json.dumps(assistant.summary(), indent=2))
+        elif line.startswith("/short"):
+            assistant.ask(line[len("/short"):].strip(), max_tokens=25)   # tiny limit to show the cut-off
+        else:
+            assistant.ask(line)                             # the reply is streamed inside ask()
+    except AssistantError as exc:
+        out(f"[error: {exc}]")                              # one plain line, never a traceback
+    return True
 
 
 def main():
